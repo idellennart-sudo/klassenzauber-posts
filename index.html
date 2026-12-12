@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Klassenzauber · Redaktionsplan</title>
+<style>
+:root{--p:#1971c2;--p2:#1864ab;--s:#f59f00;--bg:#f4f7fb;--card:#fff;--text:#1d2733;--muted:#5c6b7a;--line:#e3e9f0;
+--ig:#d6249f;--pin:#e60023;--tt:#111;--ok:#2b8a3e;--warn:#e8590c;--bad:#c92a2a;--info:#1971c2;--grey:#868e96}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--p),#4dabf7);color:#fff;padding:22px 16px 18px}
+header .wrap{max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:24px;letter-spacing:.2px}
+header p{margin:4px 0 0;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 11px;font-size:13px;white-space:nowrap}
+.chip b{font-weight:700}
+.bar{position:sticky;top:0;z-index:5;background:rgba(244,247,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{max-width:1100px;margin:0 auto;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+.seg button.an{background:var(--p);color:#fff}
+select,input[type=search]{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+input[type=search]{flex:1;min-width:150px}
+label.tog{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none}
+main{max-width:1100px;margin:0 auto;padding:12px 12px 60px}
+.hinweis{background:#fff8e6;border:1px solid #ffe08a;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.hinweis.blau{background:#e7f5ff;border-color:#a5d8ff}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.box h2{margin:0 0 8px;font-size:17px}
+h2.monat{font-size:20px;margin:28px 2px 6px;color:var(--p2)}
+h3.tag{font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:16px 2px 8px}
+h3.tag.heute{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.karte{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;gap:12px;padding:10px;position:relative}
+.karte.erledigt{opacity:.62}
+.thumb{width:84px;min-width:84px;height:105px;border-radius:9px;overflow:hidden;background:#dde5ee;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .anz{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;border-radius:6px;padding:1px 5px}
+.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.inhalt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.kopf{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px}
+.pf{color:#fff;border-radius:6px;padding:1px 7px;font-weight:600}
+.pf.instagram{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.pf.pinterest{background:var(--pin)}.pf.tiktok{background:var(--tt)}
+.typ{background:#eef2f6;border-radius:6px;padding:1px 7px;color:var(--muted)}
+.zeit{color:var(--muted);font-variant-numeric:tabular-nums}
+.titel{font-weight:600;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.st{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;font-weight:600;align-self:flex-start}
+.st.gepostet{background:#d3f9d8;color:var(--ok)}.st.geplant{background:#e7f5ff;color:var(--info)}.st.faellig{background:#fff4e6;color:var(--warn)}
+.st.fehlgeschlagen{background:#ffe3e3;color:var(--bad)}.st.verpasst,.st.uebersprungen,.st.vorstart,.st.vergangen{background:#f1f3f5;color:var(--grey)}
+.st.selbst{background:#f3f0ff;color:#6741d9}.st.startpaket{background:#e6fcf5;color:#0b7285}.st.aus{background:#f1f3f5;color:var(--grey)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.knoepfe a,.knoepfe button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#f8fafc;color:var(--text);border-radius:8px;padding:5px 9px;cursor:pointer;text-decoration:none}
+.knoepfe a:hover,.knoepfe button:hover{border-color:var(--p);color:var(--p)}
+.knoepfe .haupt{background:var(--p);border-color:var(--p);color:#fff}
+.knoepfe .haupt:hover{color:#fff;background:var(--p2)}
+details.mehr{font-size:13px;color:var(--muted)}
+details.mehr summary{cursor:pointer;color:var(--p);list-style:none;font-size:12.5px}
+details.mehr summary::-webkit-details-marker{display:none}
+details.mehr pre{white-space:pre-wrap;font:13px/1.45 inherit;font-family:inherit;color:var(--text);background:#f8fafc;border-radius:8px;padding:8px;margin:6px 0;max-height:320px;overflow:auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:6px 0}
+.kv b{color:var(--text);font-weight:600}
+.leer{text-align:center;color:var(--muted);padding:40px 10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#212529;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.an{opacity:.95}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.boards{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.boards button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;cursor:pointer}
+footer{max-width:1100px;margin:0 auto;padding:0 14px 40px;color:var(--muted);font-size:13px}
+@media (max-width:520px){h1{font-size:21px}.grid{grid-template-columns:1fr}.thumb{width:72px;min-width:72px;height:90px}.seg button{padding:8px 9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Klassenzauber · Redaktionsplan</h1>
+  <p id="untertitel">Was wann wo gepostet wird – Instagram und Pinterest automatisch, TikTok zum Selbst-Posten.</p>
+  <div class="chips" id="chips"></div>
+</div></header>
+<div class="bar"><div class="wrap">
+  <div class="seg" id="plattformen">
+    <button data-p="alle" class="an">Alle</button><button data-p="instagram">Instagram</button><button data-p="pinterest">Pinterest</button><button data-p="tiktok">TikTok</button>
+  </div>
+  <select id="monat" aria-label="Zeitraum"></select>
+  <label class="tog"><input type="checkbox" id="erledigt"> Erledigtes ausblenden</label>
+  <input type="search" id="suche" placeholder="Suchen (Titel, Text, ID) …" aria-label="Suchen">
+</div></div>
+<main id="main"><div class="leer">Lade Redaktionsplan …</div></main>
+<footer id="fuss"></footer>
+<div class="toast" id="toast"></div>
+<script>
+
+(function(){
+"use strict";
+const EINGEBETTET = !!window.EINGEBETTET;
+const TAGE = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const MON = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const PF = {instagram:"Instagram", pinterest:"Pinterest", tiktok:"TikTok"};
+const TYP = {karussell:"Karussell", reel:"Reel", bild:"Bildpost", pin:"Pin", video:"Video", fotos:"Fotos"};
+const ST = {gepostet:"✓ gepostet", geplant:"geplant", faellig:"wird gleich gepostet", fehlgeschlagen:"✗ fehlgeschlagen", verpasst:"verpasst",
+  uebersprungen:"übersprungen (doppelt)", vorstart:"vor dem Start", vergangen:"vergangen", selbst:"selbst posten", startpaket:"Startpaket",
+  aus:"ausgeschaltet", offen:"wird erneut versucht"};
+let PLAN = null, STATE = null, LINKS = {}, INFO = {};
+const jetzt = new Date();
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ueber = (() => { const h = location.hostname, teile = location.pathname.split("/").filter(Boolean);
+  return h.endsWith(".github.io") ? {besitzer: h.split(".")[0], repo: teile[0] || ""} : null; })();
+
+function toast(t){ const e = $("#toast"); e.textContent = t; e.classList.add("an"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("an"), 1800); }
+async function kopieren(text){
+  try { await navigator.clipboard.writeText(text); toast("Text kopiert ✓"); }
+  catch(e){ const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("Text kopiert ✓"); } catch(_) { toast("Kopieren nicht möglich"); } ta.remove(); }
+}
+function linksLesen(txt){ const o = {}; (txt || "").split(/\r?\n/).forEach(z => { z = z.trim(); if (!z || z[0] === "#" || z.indexOf("=") < 0) return;
+  const i = z.indexOf("="), k = z.slice(0, i).trim().split(/\s+/)[0], v = z.slice(i + 1).trim().replace(/^[<"']|[>"']$/g, ""); if (k && v) o[k.toLowerCase()] = v; }); return o; }
+function medienUrl(p){ return EINGEBETTET ? (window.LOKAL[p] || "#") : p; }
+function vorschau(p){ const v = p.titelbild || p.medien[0];
+  return EINGEBETTET ? (window.BILDER[v] || "") : "vorschau/" + v.replace(/\//g, "_").replace(/\.mp4$/, ".jpg"); }
+function zeitVon(p){
+  if (p.zeit) return new Date(p.zeit);
+  const s = STATE && STATE.start && STATE.start[p.plattform];
+  return s ? new Date(new Date(s).getTime() + p.start_stunden * 3600e3) : null;
+}
+function statusVon(p){
+  if (p.aus) return "aus";
+  const e = STATE && STATE.posts && STATE.posts[p.id];
+  if (e && e.status) return ({"übersprungen":"uebersprungen"})[e.status] || e.status;
+  if (p.manuell) return "selbst";
+  const start = STATE && STATE.start && STATE.start[p.plattform];
+  if (p.start_stunden !== undefined) return start ? (zeitVon(p) <= jetzt ? "faellig" : "geplant") : "startpaket";
+  const t = new Date(p.zeit);
+  if (!STATE || !start) return t < jetzt ? (STATE ? "vorstart" : "vergangen") : "geplant";
+  if (t.getTime() < new Date(start).getTime() - 36 * 3600e3) return "vorstart";
+  return t <= jetzt ? "faellig" : "geplant";
+}
+const ERLEDIGT = new Set(["gepostet","verpasst","uebersprungen","vorstart","vergangen","aus","fehlgeschlagen"]);
+function tiktokErledigt(id, wert){ const k = "kz-tt-" + id; if (wert === undefined) return localStorage.getItem(k) === "1";
+  if (wert) localStorage.setItem(k, "1"); else localStorage.removeItem(k); }
+function datumText(d){ return TAGE[d.getDay()] + ", " + d.getDate() + ". " + MON[d.getMonth()] + " " + d.getFullYear(); }
+function uhr(d){ return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function tagKey(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+let filter = {pf: "alle", monat: "ab", erledigt: false, suche: ""};
+
+function karte(p){
+  const st = statusVon(p), t = zeitVon(p), e = STATE && STATE.posts && STATE.posts[p.id];
+  const ttFertig = p.manuell && tiktokErledigt(p.id);
+  const div = document.createElement("div");
+  div.className = "karte" + ((ERLEDIGT.has(st) || ttFertig) ? " erledigt" : "");
+  const anz = p.medien.length > 1 ? `<span class="anz">${p.medien.length} Bilder</span>` : "";
+  const play = /\.mp4$/.test(p.medien[0]) ? `<span class="play">▶</span>` : "";
+  let zeit = t ? uhr(t) + " Uhr" : ("Start + " + p.start_stunden + " Std.");
+  let stText = ST[st] || st;
+  if (st === "gepostet" && e && e.zeit) stText += " " + new Date(e.zeit).toLocaleDateString("de-DE", {day:"2-digit", month:"2-digit"}) + ", " + uhr(new Date(e.zeit));
+  if (p.manuell && ttFertig) stText = "✓ erledigt";
+  const kn = [];
+  if (p.text) kn.push(`<button class="${p.manuell ? "haupt" : ""}" data-k="text">Text kopieren</button>`);
+  if (p.pinterest) kn.push(`<button data-k="pintext">Pin-Text kopieren</button>`);
+  if (p.typ === "video" || p.typ === "reel") kn.push(`<a ${p.manuell ? 'class="haupt"' : ""} href="${esc(medienUrl(p.medien[0]))}" download>Video laden</a>`);
+  else p.medien.forEach((m, i) => { if (i < 10) kn.push(`<a href="${esc(medienUrl(m))}" target="_blank" rel="noopener" ${p.medien.length > 1 ? "" : "download"}>${p.medien.length > 1 ? "Bild " + (i + 1) : "Bild öffnen"}</a>`); });
+  if (e && e.link) kn.push(`<a href="${esc(e.link)}" target="_blank" rel="noopener">Ansehen ↗</a>`);
+  if (p.manuell) kn.push(`<button data-k="tt">${ttFertig ? "↺ nicht erledigt" : "✓ erledigt"}</button>`);
+  let details = "";
+  const kv = [["ID", `<code>${esc(p.id)}</code> <button data-k="id" style="font-size:11px;border:0;background:none;color:var(--p);cursor:pointer">kopieren</button>`]];
+  if (p.pinterest) { const pin = p.pinterest, ziel = LINKS[String(pin.link).toLowerCase()] || LINKS.shop;
+    kv.push(["Board", esc(pin.board)], ["Pin-Titel", esc(pin.titel)], ["Link", ziel ? `<a href="${esc(ziel)}" target="_blank" rel="noopener">${esc(ziel)}</a>` : `<i>noch kein Link (links.txt: „${esc(pin.link)}“)</i>`]); }
+  if (e && e.fehler) kv.push(["Meldung", esc(e.fehler)]);
+  if (e && e.grund) kv.push(["Grund", esc(e.grund)]);
+  details = `<details class="mehr"><summary>Details ▾</summary><div class="kv">${kv.map(([a, b]) => `<b>${a}</b><span>${b}</span>`).join("")}</div>` +
+    (p.text ? `<pre>${esc(p.text)}</pre>` : "") + (p.pinterest ? `<pre>${esc(p.pinterest.beschreibung)}</pre>` : "") + `</details>`;
+  div.innerHTML = `<div class="thumb"><img loading="lazy" alt="" src="${esc(vorschau(p))}">${anz}${play}</div>
+    <div class="inhalt"><div class="kopf"><span class="pf ${p.plattform}">${PF[p.plattform]}</span><span class="typ">${TYP[p.typ] || p.typ}</span><span class="zeit">${esc(zeit)}</span></div>
+    <div class="titel">${esc(p.titel)}</div><span class="st ${p.manuell && ttFertig ? "gepostet" : st}">${esc(stText)}</span>${details}<div class="knoepfe">${kn.join("")}</div></div>`;
+  div.addEventListener("click", ev => { const b = ev.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k;
+    if (k === "text") kopieren(p.text);
+    if (k === "pintext") kopieren(p.pinterest.titel + "\n\n" + p.pinterest.beschreibung);
+    if (k === "id") kopieren(p.id);
+    if (k === "tt") { tiktokErledigt(p.id, !tiktokErledigt(p.id)); zeichnen(); } });
+  return div;
+}
+
+function passt(p){
+  if (filter.pf !== "alle" && p.plattform !== filter.pf) return false;
+  const st = statusVon(p);
+  if (filter.erledigt && (ERLEDIGT.has(st) || (p.manuell && tiktokErledigt(p.id)))) return false;
+  if (filter.suche) { const s = filter.suche.toLowerCase();
+    if (![p.titel, p.text, p.id, p.pinterest && p.pinterest.titel].some(x => x && x.toLowerCase().includes(s))) return false; }
+  const t = zeitVon(p);
+  if (filter.monat === "start") return p.start_stunden !== undefined;
+  if (filter.monat === "alle") return true;
+  if (filter.monat === "ab") { if (!t) return true; const grenze = new Date(jetzt); grenze.setHours(0, 0, 0, 0); return t >= grenze || st === "faellig"; }
+  if (!t) return false;
+  return tagKey(t).slice(0, 7) === filter.monat;
+}
+
+function zeichnen(){
+  const main = $("#main"); main.innerHTML = "";
+  if (!EINGEBETTET && filter.monat === "ab") main.appendChild(statusBox());
+  const posts = PLAN.posts.filter(passt);
+  const start = posts.filter(p => p.start_stunden !== undefined && !zeitVon(p));
+  const rest = posts.filter(p => !(p.start_stunden !== undefined && !zeitVon(p)));
+  if (start.length) {
+    const h = document.createElement("h2"); h.className = "monat"; h.textContent = "Startpaket – direkt nach dem Verbinden"; main.appendChild(h);
+    const hin = document.createElement("div"); hin.className = "hinweis blau";
+    hin.textContent = "Diese Posts gehen in den ersten Tagen nach dem Verbinden raus, damit dein Profil von Anfang an gefüllt ist. Die Zeiten zählen ab dem ersten Lauf.";
+    main.appendChild(hin);
+    const g = document.createElement("div"); g.className = "grid"; start.forEach(p => g.appendChild(karte(p))); main.appendChild(g);
+  }
+  rest.sort((a, b) => zeitVon(a) - zeitVon(b));
+  let monat = "", tag = "", grid = null;
+  const heute = tagKey(jetzt);
+  rest.forEach(p => {
+    const t = zeitVon(p), mk = tagKey(t).slice(0, 7), tk = tagKey(t);
+    if (mk !== monat) { monat = mk; const h = document.createElement("h2"); h.className = "monat"; h.textContent = MON[t.getMonth()] + " " + t.getFullYear(); main.appendChild(h); tag = ""; }
+    if (tk !== tag) { tag = tk; const h = document.createElement("h3"); h.className = "tag" + (tk === heute ? " heute" : "");
+      h.textContent = (tk === heute ? "Heute · " : "") + datumText(t); main.appendChild(h); grid = document.createElement("div"); grid.className = "grid"; main.appendChild(grid); }
+    grid.appendChild(karte(p));
+  });
+  if (!posts.length) main.insertAdjacentHTML("beforeend", `<div class="leer">Keine Posts für diese Auswahl.</div>`);
+  if (filter.pf === "pinterest" || filter.pf === "alle") main.appendChild(csvBox());
+}
+
+function statusBox(){
+  const box = document.createElement("div"); box.className = "box";
+  const naechste = PLAN.posts.filter(p => !p.manuell && ["geplant","faellig"].includes(statusVon(p)) && zeitVon(p)).sort((a, b) => zeitVon(a) - zeitVon(b)).slice(0, 3);
+  const tt = PLAN.posts.filter(p => p.manuell && !tiktokErledigt(p.id) && zeitVon(p) <= new Date(jetzt.getTime() + 7 * 864e5) && zeitVon(p) >= new Date(jetzt.getTime() - 14 * 864e5));
+  let h = `<h2>Als Nächstes</h2>`;
+  if (!STATE) h += `<p>Noch kein Live-Status – er entsteht beim ersten Lauf des Auto-Postings (spätestens 30 Minuten nach dem Hochladen). Bis dahin siehst du den Plan.</p>`;
+  h += naechste.length ? "<ul>" + naechste.map(p => `<li><b>${datumText(zeitVon(p))}, ${uhr(zeitVon(p))}</b> · ${PF[p.plattform]}: ${esc(p.titel)}</li>`).join("") + "</ul>" : "<p>Keine automatischen Posts geplant.</p>";
+  if (tt.length) h += `<p>📱 <b>${tt.length} TikTok</b> in den nächsten Tagen zum Selbst-Posten – Filter „TikTok“ wählen.</p>`;
+  box.innerHTML = h; return box;
+}
+
+function csvBox(){
+  const box = document.createElement("div"); box.className = "box";
+  const monate = [...new Set(PLAN.posts.filter(p => p.plattform === "pinterest" && p.zeit && new Date(p.zeit) > jetzt).map(p => p.zeit.slice(0, 7)))].sort();
+  box.innerHTML = `<h2>📌 Pinterest ohne API: Pins per CSV hochladen</h2>
+    <p style="margin:0 0 8px">Falls Pinterest das automatische Posten (noch) nicht erlaubt: Lade dir die Pins der nächsten 14 Tage als CSV-Datei herunter und lade sie bei Pinterest unter <i>Erstellen → Pins im Bulk erstellen</i> (bzw. <i>Create Pins in bulk</i>) hoch. Die Pins erscheinen dann zu den geplanten Zeiten. Lege die Boards vorher in Pinterest an. Alle zwei Wochen wiederholen – bereits vergangene Termine werden automatisch weggelassen.</p>
+    ${EINGEBETTET ? `<div class="hinweis">Die CSV-Datei braucht öffentliche Bildadressen und funktioniert deshalb nur in der Online-Version dieses Plans (GitHub Pages).</div>` :
+      `<div class="zeile"><select id="csvmonat"><option value="14" selected>Nächste 14 Tage</option><option value="30">Nächste 30 Tage</option>${monate.map(m => `<option value="${m}">${MON[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join("")}</select>
+      <button class="haupt" id="csvlos" style="font:inherit;border:0;background:var(--p);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer">CSV herunterladen</button></div>`}
+    <p style="margin:10px 0 4px;font-size:13px;color:var(--muted)">Boards (zum Kopieren antippen):</p>
+    <div class="boards">${Object.keys(PLAN.boards || {}).map(b => `<button data-b="${esc(b)}">${esc(b)}</button>`).join("")}</div>`;
+  box.addEventListener("click", ev => { const b = ev.target.closest("[data-b]"); if (b) kopieren(b.dataset.b);
+    if (ev.target.id === "csvlos") csvLaden(box.querySelector("#csvmonat").value); });
+  return box;
+}
+
+function csvLaden(auswahl){
+  const basis = location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "");
+  const frueh = new Date(Date.now() + 15 * 60e3), tage = /^\d+$/.test(auswahl) ? +auswahl : 0;
+  const passt = p => { const z = new Date(p.zeit); if (z < frueh) return false;
+    return tage ? z <= new Date(Date.now() + tage * 864e5) : p.zeit.slice(0, 7) === auswahl; };
+  const zelle = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const zeilen = [["Title","Media URL","Pinterest board","Thumbnail","Description","Link","Publish date","Keywords"].map(zelle).join(",")];
+  let ohneLink = 0;
+  PLAN.posts.filter(p => p.plattform === "pinterest" && p.zeit && !p.aus && passt(p) &&
+      !(STATE && STATE.posts && STATE.posts[p.id] && STATE.posts[p.id].status === "gepostet")).forEach(p => {
+    const pin = p.pinterest, ziel = LINKS[String(pin.link).toLowerCase()] || LINKS.shop || "";
+    if (!ziel) ohneLink++;
+    const utc = new Date(p.zeit).toISOString().slice(0, 19);
+    zeilen.push([pin.titel, basis + p.medien[0], pin.board, "", pin.beschreibung.slice(0, 500), ziel, utc, pin.stichwoerter || ""].map(zelle).join(","));
+  });
+  const blob = new Blob(["﻿" + zeilen.join("\r\n")], {type: "text/csv;charset=utf-8"});
+  if (zeilen.length < 2) { toast("Keine kommenden Pins in diesem Zeitraum"); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pinterest_" + (tage ? "naechste_" + tage + "_tage_ab_" + tagKey(jetzt) : auswahl) + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  toast((zeilen.length - 1) + " Pins exportiert" + (ohneLink ? " – " + ohneLink + " ohne Link (links.txt ausfüllen!)" : ""));
+}
+
+function kopfZeichnen(){
+  const chips = [], z = pf => PLAN.posts.filter(p => p.plattform === pf).length;
+  chips.push(`<span class="chip"><b>${z("instagram")}</b> Instagram</span>`, `<span class="chip"><b>${z("pinterest")}</b> Pins</span>`, `<span class="chip"><b>${z("tiktok")}</b> TikTok</span>`);
+  if (STATE) {
+    const g = Object.values(STATE.posts || {}).filter(e => e.status === "gepostet").length;
+    chips.push(`<span class="chip">✓ <b>${g}</b> gepostet</span>`);
+    ["instagram", "pinterest"].forEach(pf => { const s = STATE.start && STATE.start[pf];
+      chips.push(`<span class="chip">${PF[pf]}: ${s ? "aktiv seit " + new Date(s).toLocaleDateString("de-DE") : "noch nicht verbunden"}</span>`); });
+  } else if (EINGEBETTET) chips.push(`<span class="chip">Offline-Ansicht</span>`);
+  if (!EINGEBETTET && !LINKS.shop) chips.push(`<span class="chip">⚠️ Shop-Link fehlt in links.txt</span>`);
+  $("#chips").innerHTML = chips.join("");
+  const sel = $("#monat"), monate = [...new Set(PLAN.posts.filter(p => p.zeit).map(p => p.zeit.slice(0, 7)))].sort();
+  sel.innerHTML = `<option value="ab">Ab heute</option><option value="start">Startpaket</option><option value="alle">Alles</option>` +
+    monate.map(m => `<option value="${m}">${MON[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join("");
+  $("#fuss").innerHTML = `Zeitraum ${esc(PLAN.von)} bis ${esc(PLAN.bis)} · erstellt ${esc((PLAN.erstellt || "").slice(0, 10))} · Zeiten in deutscher Zeit.` +
+    (EINGEBETTET ? " Offline-Ansicht: Buttons öffnen die Dateien aus deinem Projektordner." : " Status aktualisiert sich bei jedem Neuladen.") +
+    ` „Erledigt“ bei TikTok merkt sich nur dieser Browser.`;
+}
+
+async function laden(){
+  if (EINGEBETTET) { PLAN = window.PLAN; LINKS = {}; }
+  else {
+    PLAN = await (await fetch("plan.json", {cache: "no-store"})).json();
+    try { LINKS = linksLesen(await (await fetch("links.txt", {cache: "no-store"})).text()); } catch(e) { LINKS = {}; }
+    const quellen = [];
+    if (ueber && ueber.repo) ["main", "master"].forEach(z => quellen.push(`https://raw.githubusercontent.com/${ueber.besitzer}/${ueber.repo}/${z}/state.json?t=${Date.now()}`));
+    quellen.push("state.json");
+    for (const q of quellen) { try { const r = await fetch(q, {cache: "no-store"}); if (r.ok) { STATE = await r.json(); break; } } catch(e) {} }
+  }
+  kopfZeichnen(); zeichnen();
+}
+
+document.querySelectorAll("#plattformen button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#plattformen button").forEach(x => x.classList.remove("an")); b.classList.add("an"); filter.pf = b.dataset.p; zeichnen(); }));
+$("#monat").addEventListener("change", e => { filter.monat = e.target.value; zeichnen(); });
+$("#erledigt").addEventListener("change", e => { filter.erledigt = e.target.checked; zeichnen(); });
+let tipp; $("#suche").addEventListener("input", e => { clearTimeout(tipp); tipp = setTimeout(() => { filter.suche = e.target.value.trim(); zeichnen(); }, 200); });
+laden().catch(e => { $("#main").innerHTML = `<div class="leer">Der Plan konnte nicht geladen werden (${esc(e.message)}).</div>`; });
+})();
+</script>
+</body>
+</html>

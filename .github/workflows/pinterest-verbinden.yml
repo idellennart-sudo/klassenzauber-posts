@@ -1,0 +1,39 @@
+# Einmalig (und alle paar Monate erneut): Pinterest mit dem Auto-Posting verbinden.
+# Ablauf: pinterest.html auf deiner GitHub-Pages-Seite öffnen → Code kopieren → hier „Run workflow“ → Code einfügen.
+# Der Code wird nicht ins Protokoll geschrieben; gespeichert wird nur der Zugang als verschlüsseltes Secret.
+name: Pinterest verbinden
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code von der Seite pinterest.html (ist nur wenige Minuten gültig)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+jobs:
+  verbinden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Repository holen
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Code gegen Zugang tauschen
+        env:
+          MODUS: pinterest-code
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          PINTEREST_API_BASE: ${{ vars.PINTEREST_API_BASE }}
+        run: python3 autopost/post.py

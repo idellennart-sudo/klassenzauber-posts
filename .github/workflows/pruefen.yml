@@ -1,0 +1,28 @@
+# Prüft plan.json und links.txt, sobald du sie änderst. Bei einem Fehler schickt GitHub dir eine E-Mail.
+name: Plan prüfen
+
+on:
+  push:
+    paths:
+      - "plan.json"
+      - "links.txt"
+      - "autopost/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Repository holen
+        uses: actions/checkout@v5
+
+      - name: plan.json und links.txt prüfen
+        run: python3 autopost/post.py pruefen
+
+      - name: Selbsttest des Auto-Postings
+        run: python3 -m unittest discover -s autopost -p "test_*.py"

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Klassenzauber · Pinterest verbinden</title>
+<style>
+:root{--p:#1971c2;--pin:#e60023;--bg:#f4f7fb;--card:#fff;--text:#1d2733;--muted:#5c6b7a;--line:#e3e9f0;--ok:#2b8a3e;--bad:#c92a2a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--pin),#ff6b81);color:#fff;padding:22px 16px}
+header div{max-width:760px;margin:0 auto}
+h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2{margin:0 0 8px;font-size:18px}
+ol{margin:6px 0 0;padding-left:22px}
+li{margin:6px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--pin);color:#fff;font-weight:600}
+button.leise{background:#e7f0fb;color:var(--p)}
+button:disabled{opacity:.5;cursor:default}
+.code{font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1f3f5;border:1px dashed #adb5bd;border-radius:10px;padding:12px;word-break:break-all;margin:8px 0}
+.zeile{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ok{border-color:#b2f2bb;background:#f4fff5}
+.fehler{border-color:#ffc9c9;background:#fff5f5}
+.klein{font-size:14px;color:var(--muted)}
+a{color:var(--p)}
+code{background:#f1f3f5;border-radius:6px;padding:1px 5px;font-size:.92em}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:9px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.an{opacity:1}
+</style>
+</head>
+<body>
+<header><div><h1>📌 Pinterest verbinden</h1><p>Klassenzauber · Auto-Posting</p></div></header>
+<main id="inhalt"></main>
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+const SCOPES = "boards:read,boards:write,pins:read,pins:write,user_accounts:read";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const weiterleitung = location.origin + location.pathname;
+const teile = location.pathname.split("/").filter(Boolean);
+const repo = location.hostname.endsWith(".github.io") && teile.length > 1 ? {besitzer: location.hostname.split(".")[0], name: teile[0]} : null;
+const actionsUrl = repo ? `https://github.com/${repo.besitzer}/${repo.name}/actions/workflows/pinterest-verbinden.yml` : null;
+const secretsUrl = repo ? `https://github.com/${repo.besitzer}/${repo.name}/settings/secrets/actions` : null;
+
+function toast(t){ const e = $("#toast"); e.textContent = t; e.classList.add("an"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("an"), 1800); }
+async function kopieren(text){
+  try { await navigator.clipboard.writeText(text); toast("Kopiert ✓"); }
+  catch(e){ const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("Kopiert ✓"); } catch(_) { toast("Bitte von Hand markieren und kopieren"); } ta.remove(); }
+}
+function zufall(){ const a = new Uint8Array(16); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, "0")).join(""); }
+function speicher(art){ try { return window[art]; } catch(e) { return null; } }
+const sitzung = speicher("sessionStorage"), dauerhaft = speicher("localStorage");
+
+const q = new URLSearchParams(location.search);
+const code = q.get("code"), fehler = q.get("error"), state = q.get("state");
+if (code || fehler) history.replaceState(null, "", location.pathname);   // Code nicht in der Adresszeile/Chronik lassen
+
+const main = $("#inhalt");
+
+if (code) {
+  const erwartet = sitzung && sitzung.getItem("kz_pin_state");
+  if (erwartet && state !== erwartet) {
+    main.innerHTML = `<div class="box fehler"><h2>❌ Das hat nicht gepasst</h2>
+      <p>Die Rückmeldung von Pinterest gehört nicht zu diesem Verbindungsversuch. Bitte starte noch einmal von vorn.</p>
+      <p><a href="${esc(weiterleitung)}">Neu starten</a></p></div>`;
+  } else {
+    if (sitzung) sitzung.removeItem("kz_pin_state");
+    main.innerHTML = `<div class="box ok"><h2>✅ Pinterest hat zugestimmt – fast geschafft!</h2>
+      <p>Das ist dein Einmal-Code. Er ist nur <b>wenige Minuten</b> gültig und kann nur einmal benutzt werden:</p>
+      <div class="code" id="code">${esc(code)}</div>
+      <div class="zeile"><button id="kopieren">Code kopieren</button></div>
+      ${erwartet ? "" : `<p class="klein">Hinweis: Diese Seite wurde in einem anderen Fenster gestartet. Benutze den Code nur, wenn du die Verbindung gerade selbst angestoßen hast.</p>`}
+    </div>
+    <div class="box"><h2>Jetzt in GitHub eintragen</h2>
+      <ol>
+        <li>${actionsUrl ? `Öffne <a href="${esc(actionsUrl)}" target="_blank" rel="noopener noreferrer">Actions → „Pinterest verbinden“</a>.` : `Öffne in deinem Repository <b>Actions</b> → <b>„Pinterest verbinden“</b>.`}</li>
+        <li>Klicke rechts auf <b>Run workflow</b>, füge den Code in das Feld ein und klicke auf den grünen Button <b>Run workflow</b>.</li>
+        <li>Nach etwa 30 Sekunden erscheint ein grüner Haken ✓ – dann ist Pinterest verbunden. Der Code selbst wird nirgends gespeichert.</li>
+      </ol>
+      <p class="klein">Roter Fehler „Code nicht angenommen“? Der Code war schon abgelaufen. Einfach <a href="${esc(weiterleitung)}">hier neu starten</a> und den neuen Code sofort eintragen.</p>
+    </div>`;
+    $("#kopieren").addEventListener("click", () => kopieren(code));
+  }
+} else if (fehler) {
+  main.innerHTML = `<div class="box fehler"><h2>❌ Pinterest hat die Verbindung nicht erlaubt</h2>
+    <p>Meldung: <code>${esc(fehler)}</code> ${esc(q.get("error_description") || "")}</p>
+    <p>Häufige Ursachen: Abbrechen geklickt, falsche App-ID oder die Weiterleitungs-Adresse unten ist in der Pinterest-App nicht eingetragen.</p>
+    <p><a href="${esc(weiterleitung)}">Noch einmal versuchen</a></p></div>`;
+} else {
+  const alt = (dauerhaft && dauerhaft.getItem("kz_pin_app")) || "";
+  main.innerHTML = `<div class="box"><h2>Vorher erledigt?</h2>
+      <ol>
+        <li>Pinterest-<b>Unternehmenskonto</b> und eine App im <a href="https://developers.pinterest.com/apps/" target="_blank" rel="noopener noreferrer">Pinterest-Entwicklerportal</a> (ANLEITUNG.md, Teil G).</li>
+        <li>In der App als <b>Redirect URI</b> genau diese Adresse eingetragen:
+          <div class="code">${esc(weiterleitung)}</div>
+          <button class="leise" id="uri">Adresse kopieren</button></li>
+        <li>App-ID und App-Secret als GitHub-Secrets <code>PINTEREST_APP_ID</code> und <code>PINTEREST_APP_SECRET</code> gespeichert${secretsUrl ? ` (<a href="${esc(secretsUrl)}" target="_blank" rel="noopener noreferrer">zu den Secrets</a>)` : ""} – außerdem <code>GH_PAT</code> (Teil F).</li>
+      </ol></div>
+    <div class="box"><h2>Verbinden</h2>
+      <label for="app">App-ID (App id) deiner Pinterest-App</label>
+      <input type="text" id="app" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="z. B. 1512345" value="${esc(alt)}">
+      <p class="klein">Nur die App-ID – <b>nicht</b> das App-Secret! Das Secret gibst du nur in GitHub ein.</p>
+      <div class="zeile"><button id="los">Mit Pinterest verbinden</button></div>
+      <p class="klein">Du wirst zu Pinterest weitergeleitet, meldest dich an und klickst auf „Zugriff gewähren“. Danach kommst du hierher zurück und bekommst einen Einmal-Code.</p>
+    </div>`;
+  $("#uri").addEventListener("click", () => kopieren(weiterleitung));
+  const feld = $("#app"), knopf = $("#los");
+  const pruefen = () => { knopf.disabled = !/^\d{4,}$/.test(feld.value.trim()); };
+  feld.addEventListener("input", pruefen); pruefen();
+  knopf.addEventListener("click", () => {
+    const id = feld.value.trim(), s = zufall();
+    if (dauerhaft) dauerhaft.setItem("kz_pin_app", id);
+    if (sitzung) sitzung.setItem("kz_pin_state", s);
+    const ziel = new URL("https://www.pinterest.com/oauth/");
+    ziel.search = new URLSearchParams({client_id: id, redirect_uri: weiterleitung, response_type: "code", scope: SCOPES, state: s}).toString();
+    location.href = ziel.toString();
+  });
+}
+})();
+</script>
+</body>
+</html>

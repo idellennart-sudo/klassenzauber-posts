@@ -1,0 +1,54 @@
+# eduki-Links für das Auto-Posting von Klassenzauber
+#
+# So geht's: Hinter das Gleichheitszeichen die Adresse von eduki einfügen und speichern („Commit changes“).
+# Wichtig ist vor allem der Shop-Link – ohne ihn wird nichts gepostet.
+# Die anderen Links sind freiwillig: Pins führen dann direkt zum Material, sonst zum Shop.
+# Es zählt nur das erste Wort (shop, 01, B1 …), der Rest der Zeile dient nur zur Orientierung.
+# Zeilen mit # am Anfang werden ignoriert.
+
+shop = 
+
+# Materialien
+01 Weihnachts-Mathe-Rätsel = 
+02 Adventskalender für die Klasse = 
+03 Escape Room: Rettet Weihnachten! = 
+04 Winterzauber Deutsch = 
+05 Mein Jahr – Rückblick & Ziele = 
+06 Helau & Alaaf! Fasching-Paket = 
+07 Komplimente & Freundschaft = 
+08 Oster-Werkstatt = 
+09 Pfingsten verstehen = 
+10 Danke-Paket: Mutter- & Vatertag = 
+11 Das große Sommer-Rätselheft = 
+12 Willkommen zurück! Schulstart-Paket = 
+13 Herbst-Forscher = 
+14 Halloween-Gruselwerkstatt = 
+15 Sankt Martin & Nikolaus = 
+16 Merry Christmas! English Pack = 
+17 Müll-Detektive = 
+18 Notfallmappe Vertretungsstunde = 
+19 Lobkärtchen & Sammelkarten = 
+20 Tschüss, Grundschule! = 
+21 Geburtstag in der Klasse = 
+22 Frühlings-Werkstatt = 
+23 Lesefest: Welttag des Buches = 
+24 Kinder haben Rechte! = 
+25 Vorschul-Fit = 
+26 Buchstaben-Detektive = 
+27 Lernen lernen = 
+28 Fake News erkennen = 
+29 Bewerbung & Praktikum = 
+30 Escape Room: Der Sale-Code = 
+31 Erörterung schreiben = 
+32 Abi-Fahrplan = 
+33 Facharbeit schreiben = 
+34 Willkommen! DaZ-Starterpaket = 
+
+# Bundles
+B1 Weihnachts-Bundle = 
+B2 Frühlings-Bundle = 
+B3 Klassenklima-Bundle = 
+B4 Jahreskreis-Komplettpaket = 
+B5 Mittelstufen-Bundle = 
+B6 Oberstufen-Bundle = 
+B7 Vorschul-Bundle = 
