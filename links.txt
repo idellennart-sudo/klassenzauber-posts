@@ -6,43 +6,43 @@
 # Es zählt nur das erste Wort (shop, 01, B1 …), der Rest der Zeile dient nur zur Orientierung.
 # Zeilen mit # am Anfang werden ignoriert.
 
-shop = 
+shop = https://eduki.com/de/autor/5182449/klassenzauber-shop
 
 # Materialien
-01 Weihnachts-Mathe-Rätsel = 
-02 Adventskalender für die Klasse = 
-03 Escape Room: Rettet Weihnachten! = 
-04 Winterzauber Deutsch = 
-05 Mein Jahr – Rückblick & Ziele = 
-06 Helau & Alaaf! Fasching-Paket = 
-07 Komplimente & Freundschaft = 
-08 Oster-Werkstatt = 
-09 Pfingsten verstehen = 
-10 Danke-Paket: Mutter- & Vatertag = 
-11 Das große Sommer-Rätselheft = 
-12 Willkommen zurück! Schulstart-Paket = 
-13 Herbst-Forscher = 
-14 Halloween-Gruselwerkstatt = 
-15 Sankt Martin & Nikolaus = 
-16 Merry Christmas! English Pack = 
-17 Müll-Detektive = 
-18 Notfallmappe Vertretungsstunde = 
-19 Lobkärtchen & Sammelkarten = 
-20 Tschüss, Grundschule! = 
-21 Geburtstag in der Klasse = 
-22 Frühlings-Werkstatt = 
-23 Lesefest: Welttag des Buches = 
-24 Kinder haben Rechte! = 
-25 Vorschul-Fit = 
-26 Buchstaben-Detektive = 
-27 Lernen lernen = 
-28 Fake News erkennen = 
-29 Bewerbung & Praktikum = 
-30 Escape Room: Der Sale-Code = 
-31 Erörterung schreiben = 
-32 Abi-Fahrplan = 
-33 Facharbeit schreiben = 
-34 Willkommen! DaZ-Starterpaket = 
+01 Weihnachts-Mathe-Rätsel = https://eduki.com/de/material/2608165/weihnachts-mathe-raetsel-mit-loesungswort-rechenmauern-sachaufgaben-klasse-2-4
+02 Adventskalender für die Klasse = https://eduki.com/de/material/2608631/adventskalender-fuer-die-klasse-24-tuerchen-karten-zum-ausdrucken-klasse-1-6
+03 Escape Room: Rettet Weihnachten! = https://eduki.com/de/material/2608186/escape-room-weihnachten-rettet-weihnachten-5-raetselstationen-klasse-3-5
+04 Winterzauber Deutsch = https://eduki.com/de/material/2608336/winter-deutsch-sachtext-lueckentext-wortsuche-schreibwerkstatt-klasse-2-4
+05 Mein Jahr – Rückblick & Ziele = https://eduki.com/de/material/2608267/jahresrueckblick-ziele-fuers-neue-jahr-neujahr-nach-den-ferien-klasse-3-7
+06 Helau & Alaaf! Fasching-Paket = https://eduki.com/de/material/2608277/fasching-karneval-sachtext-wortsuche-zuordnung-kostuem-steckbrief-klasse-2-4
+07 Komplimente & Freundschaft = https://eduki.com/de/material/2608306/valentinstag-freundschaft-komplimente-karten-elfchen-gefuehle-klasse-1-6
+08 Oster-Werkstatt = https://eduki.com/de/material/2608401/oster-werkstatt-sachtext-mathe-code-rechenmauern-wortsuche-klasse-2-4
+09 Pfingsten verstehen = https://eduki.com/de/material/2608523/pfingsten-verstehen-sachtext-lueckentext-zuordnung-wortsuche-klasse-3-6
+10 Danke-Paket: Mutter- & Vatertag = https://eduki.com/de/material/2608515/muttertag-vatertag-gutscheinheft-elfchen-interview-klasse-1-4
+11 Das große Sommer-Rätselheft = https://eduki.com/de/material/2608570/sommer-raetselheft-fuer-die-ferien-raetsel-rechnen-ferientagebuch-klasse-2-4
+12 Willkommen zurück! Schulstart-Paket = https://eduki.com/de/material/2608591/schulstart-nach-den-ferien-kennenlern-bingo-steckbrief-klassenregeln-klasse-2-6
+13 Herbst-Forscher = https://eduki.com/de/material/2608599/herbst-im-sachunterricht-blaetter-tiere-im-winter-forscherauftrag-klasse-2-4
+14 Halloween-Gruselwerkstatt = https://eduki.com/de/material/2608608/halloween-deutsch-sachtext-wortsuche-geheimschrift-gruselgeschichte-klasse-3-6
+15 Sankt Martin & Nikolaus = https://eduki.com/de/material/2608618/sankt-martin-nikolaus-lesetexte-lueckentext-schreibauftrag-klasse-1-4
+16 Merry Christmas! English Pack = https://eduki.com/de/material/2608233/christmas-english-pack-vocabulary-word-search-christmas-card-klasse-3-6
+17 Müll-Detektive = https://eduki.com/de/material/2608476/muelltrennung-umwelt-sachtext-sortier-spiel-wortsuche-klasse-1-4
+18 Notfallmappe Vertretungsstunde = https://eduki.com/de/material/2608109/notfallmappe-vertretungsstunde-raetsel-knobelaufgaben-mit-loesungen-klasse-3-6
+19 Lobkärtchen & Sammelkarten = https://eduki.com/de/material/2608028/lobkaertchen-sternen-sammelkarten-gratis-belohnungssystem-fuer-die-klasse-klasse-1-4
+20 Tschüss, Grundschule! = https://eduki.com/de/material/2608559/abschied-grundschule-klasse-4-erinnerungsheft-freundebuch-urkunde-klasse-4
+21 Geburtstag in der Klasse = https://eduki.com/de/material/2608535/geburtstag-in-der-klasse-geburtstagskalender-glueckwunschkarten-krone-klasse-1-4
+22 Frühlings-Werkstatt = https://eduki.com/de/material/2608419/fruehlings-werkstatt-fruehblueher-bohnen-forschertagebuch-wortsuche-klasse-2-4
+23 Lesefest: Welttag des Buches = https://eduki.com/de/material/2608483/welttag-des-buches-lese-bingo-buchvorstellung-lesetagebuch-lesezeichen-klasse-2-4
+24 Kinder haben Rechte! = https://eduki.com/de/material/2608503/kinderrechte-weltkindertag-sachtext-zuordnung-gespraechskarten-klasse-3-6
+25 Vorschul-Fit = https://eduki.com/de/material/2608348/vorschul-fit-schwunguebungen-zahlen-nachspuren-mengen-zaehlen-labyrinthe-vorschule-klasse-1
+26 Buchstaben-Detektive = https://eduki.com/de/material/2608493/anlaute-silben-anlaut-detektiv-silben-klatschen-anlaut-memory-vorschule-klasse-1
+27 Lernen lernen = https://eduki.com/de/material/2608460/lernen-lernen-methodenkoffer-mit-wochenplan-vokabel-methoden-mindmap-klasse-5-6
+28 Fake News erkennen = https://eduki.com/de/material/2608317/fake-news-erkennen-faktencheck-schlagzeilen-check-medienkompetenz-klasse-7-10
+29 Bewerbung & Praktikum = https://eduki.com/de/material/2608469/bewerbung-betriebspraktikum-anschreiben-lebenslauf-vorstellungsgespraech-klasse-8-10
+30 Escape Room: Der Sale-Code = https://eduki.com/de/material/2608578/escape-room-prozentrechnung-5-stationen-zu-rabatt-grundwert-prozentsatz-klasse-7-8
+31 Erörterung schreiben = https://eduki.com/de/material/2608547/eroerterung-schreiben-3b-prinzip-pro-contra-gliederung-ueberleitungen-klasse-8-10
+32 Abi-Fahrplan = https://eduki.com/de/material/2608365/abiturvorbereitung-operatoren-lernplan-klausur-zeitplan-pruefungstipps-klasse-11-13
+33 Facharbeit schreiben = https://eduki.com/de/material/2608431/facharbeit-schreiben-forschungsfrage-zitieren-quellen-literaturverzeichnis-klasse-10-12
+34 Willkommen! DaZ-Starterpaket = https://eduki.com/de/material/2608450/daz-starterpaket-erste-saetze-schulsachen-farben-zahlen-uhrzeit-klasse-3-10-seiteneinsteiger
 
 # Bundles
 B1 Weihnachts-Bundle = 
